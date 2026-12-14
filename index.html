@@ -150,7 +150,7 @@ h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em}
 <script>
 // ═══ 일정 데이터: 매달 이 배열만 수정하세요 ═══════════════════════════════
 // 시간은 한국시간(KST). 경제지표 시각은 미국 서머타임 기준으로 입력 → 서머타임이 아닌 날짜는 자동 +1시간
-// 경제학교 색상: target에 "마스터반"이 있으면 골드, 실전반만이면 남색
+// 경제학교 색상: target에 "마스터반"이 있으면 골드, 프리미엄 실전반만이면 남색
 // 신청 링크: link에 주소, linkLabel에 버튼 문구 (비워두면 버튼 없음)
 var EVENTS = [
   { date: "2026-10-02", time: "21:30", title: "고용보고서 (비농업 고용)", titleEn: "Nonfarm Payrolls", short: "NFP", category: "indicator", importance: 3, agency: "미 노동통계국 (BLS)", description: "고용·임금 흐름 확인. 연준 정책 판단의 핵심 근거." },
@@ -213,19 +213,24 @@ var EVENTS = [
   { date: "2027-12-10", time: "21:30", title: "소비자물가지수", titleEn: "Consumer Price Index (CPI)", short: "CPI", category: "indicator", importance: 3, agency: "미 노동통계국 (BLS)", description: "물가 흐름 확인. 금리 전망에 직접 영향." },
   { date: "2027-12-22", time: "21:30", title: "개인소비지출 물가지수", titleEn: "PCE Price Index", short: "PCE", category: "indicator", importance: 3, agency: "미 경제분석국 (BEA)", description: "연준이 가장 중시하는 물가 지표." },
 
-  { date: "2026-10-15", time: "19:00", endTime: "22:00", title: "10월 오프라인 스터디 수업", titleEn: "실전반", short: "실전반 현장", category: "school", target: "실전반", mode: "현장 강의 (오프라인)", description: "실전반 대상 현장 강의 수업." },
-  { date: "2026-10-19", time: "19:00", endTime: "20:30", title: "실전반 온라인 라이브 수업 (19회차)", titleEn: "실전반", short: "실전반 LIVE", category: "school", target: "실전반", mode: "온라인 실시간 강의", description: "실전반 19회차 온라인 실시간 강의." },
-  { date: "2026-10-22", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다." },
-  { date: "2026-11-02", time: "19:00", endTime: "22:00", title: "실전반 온라인 라이브 수업 (20회차)", titleEn: "실전반", short: "실전반 LIVE", category: "school", target: "실전반", mode: "온라인 실시간 강의", description: "실전반 20회차 온라인 실시간 강의." },
-  { date: "2026-11-09", time: "19:00", endTime: "22:00", title: "실전반 온라인 라이브 수업 (보충)", titleEn: "실전반", short: "실전반 보충", category: "school", target: "실전반", mode: "온라인 실시간 강의", description: "실전반 보충 온라인 실시간 강의." },
-  { date: "2026-11-12", time: "19:00", endTime: "22:00", title: "11월 실전반 오프라인 스터디", titleEn: "실전반", short: "실전반 현장", category: "school", target: "실전반", mode: "현장 강의", description: "실전반 대상 현장 강의 수업." },
-  { date: "2026-11-16", time: "19:00", endTime: "20:30", title: "실전반 온라인 라이브 수업 (21회차)", titleEn: "실전반", short: "실전반 LIVE", category: "school", target: "실전반", mode: "온라인 실시간 강의", description: "실전반 21회차 온라인 실시간 강의." },
-  { date: "2026-11-27", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다.", link: "https://campaign.us-insight.com/96a4fb58-201a-49de-b118-c9fc0e14b260/", linkLabel: "11월 월간 곽수종 바로 신청하러 가기" },
-  { date: "2026-11-30", time: "19:00", endTime: "22:00", title: "실전반 온라인 라이브 수업 (22회차)", titleEn: "실전반", short: "실전반 LIVE", category: "school", target: "실전반", mode: "온라인 실시간 강의", description: "실전반 22회차 온라인 실시간 강의." },
-  { date: "2026-12-10", time: "19:00", endTime: "22:00", title: "12월 실전반 오프라인 스터디", titleEn: "실전반", short: "실전반 현장", category: "school", target: "실전반", mode: "현장 강의", description: "실전반 대상 현장 강의 수업." },
-  { date: "2026-12-14", time: "19:00", endTime: "22:00", title: "실전반 온라인 라이브 수업 (줌)", titleEn: "실전반", short: "실전반 LIVE", category: "school", target: "실전반", mode: "온라인 실시간 강의 (Zoom)", description: "실전반 온라인 실시간 강의." },
-  { date: "2026-12-18", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다." },
-  { date: "2026-12-21", time: "19:00", endTime: "22:00", title: "실전반 온라인 라이브 수업 (줌)", titleEn: "실전반", short: "실전반 LIVE", category: "school", target: "실전반", mode: "온라인 실시간 강의 (Zoom)", description: "실전반 온라인 실시간 강의." }
+  { date: "2026-10-15", time: "19:00", endTime: "22:00", title: "10월 오프라인 스터디 수업", titleEn: "프리미엄 실전반", short: "프리미엄 현장", category: "school", target: "프리미엄 실전반", mode: "현장 강의 (오프라인)", description: "프리미엄 실전반 대상 현장 강의 수업." },
+  { date: "2026-10-19", time: "19:00", endTime: "20:30", title: "프리미엄 실전반 온라인 라이브 수업 (19회차)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의", description: "프리미엄 실전반 19회차 온라인 실시간 강의." },
+  { date: "2026-10-22", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 프리미엄 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 프리미엄 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다." },
+  { date: "2026-11-02", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (20회차)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의", description: "프리미엄 실전반 20회차 온라인 실시간 강의." },
+  { date: "2026-11-09", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (보충)", titleEn: "프리미엄 실전반", short: "프리미엄 보충", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의", description: "프리미엄 실전반 보충 온라인 실시간 강의." },
+  { date: "2026-11-12", time: "19:00", endTime: "22:00", title: "11월 프리미엄 실전반 오프라인 스터디", titleEn: "프리미엄 실전반", short: "프리미엄 현장", category: "school", target: "프리미엄 실전반", mode: "현장 강의", description: "프리미엄 실전반 대상 현장 강의 수업." },
+  { date: "2026-11-16", time: "19:00", endTime: "20:30", title: "프리미엄 실전반 온라인 라이브 수업 (21회차)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의", description: "프리미엄 실전반 21회차 온라인 실시간 강의." },
+  { date: "2026-11-27", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 프리미엄 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 프리미엄 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다.", link: "https://campaign.us-insight.com/96a4fb58-201a-49de-b118-c9fc0e14b260/", linkLabel: "11월 월간 곽수종 바로 신청하러 가기" },
+  { date: "2026-11-30", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (22회차)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의", description: "프리미엄 실전반 22회차 온라인 실시간 강의." },
+  { date: "2026-12-10", time: "19:00", endTime: "22:00", title: "12월 프리미엄 실전반 오프라인 스터디", titleEn: "프리미엄 실전반", short: "프리미엄 현장", category: "school", target: "프리미엄 실전반", mode: "현장 강의", description: "프리미엄 실전반 대상 현장 강의 수업." },
+  { date: "2026-12-14", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (줌)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의 (Zoom)", description: "프리미엄 실전반 온라인 실시간 강의." },
+  { date: "2026-12-18", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 프리미엄 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 프리미엄 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다." },
+  { date: "2026-12-21", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (줌)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의 (Zoom)", description: "프리미엄 실전반 온라인 실시간 강의." },
+  // ── 2027년 1월 경제학교 (시간 미정 항목은 19:00~22:00로 임시 입력) ──
+  { date: "2027-01-05", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (줌)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의 (Zoom)", description: "프리미엄 실전반 온라인 실시간 강의." },
+  { date: "2027-01-08", time: "19:00", endTime: "22:00", title: "1월 프리미엄 실전반 오프라인 스터디", titleEn: "프리미엄 실전반", short: "프리미엄 현장", category: "school", target: "프리미엄 실전반", mode: "현장 강의", description: "프리미엄 실전반 대상 현장 강의 수업." },
+  { date: "2027-01-18", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (줌)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의 (Zoom)", description: "프리미엄 실전반 온라인 실시간 강의." },
+  { date: "2027-01-22", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 프리미엄 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 프리미엄 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다." }
 ];
 var HOLIDAYS = { "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절" };
 // ═══════════════════════════════════════════════════════════════════════
@@ -288,7 +293,7 @@ var HOLIDAYS = { "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "20
       return '<button class="tab" role="tab" aria-selected="' + (i === idx) + '" data-view="' + s[0] + '" style="color:' + (i === idx ? "var(--ink)" : "var(--ink2)") + ";font-weight:" + (i === idx ? 700 : 500) + '"><span class="dot" style="background:' + s[2] + '"></span>' + s[1] + "</button>";
     }).join("");
 
-    var lg = (S.view === "all" || S.view === "indicator" ? [["미국 경제지표", "var(--ind)"]] : []).concat(S.view === "indicator" ? [] : [["실전반", "var(--sch)"], ["마스터반 · 월간 곽수종", "var(--live)"]]);
+    var lg = (S.view === "all" || S.view === "indicator" ? [["미국 경제지표", "var(--ind)"]] : []).concat(S.view === "indicator" ? [] : [["프리미엄 실전반", "var(--sch)"], ["마스터반 · 월간 곽수종", "var(--live)"]]);
     $("legend").innerHTML = lg.map(function (l) { return '<span><i style="background:' + l[1] + '"></i>' + l[0] + "</span>"; }).join("");
 
     var first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), prevDim = new Date(y, m, 0).getDate();
@@ -331,8 +336,8 @@ var HOLIDAYS = { "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "20
   }
 
   var GUIDE = '<div class="guide">' +
-    '<section><h4>탭 보기</h4><ul><li><b>경제학교</b>: 실전반·마스터반 수업 일정</li><li><b>경제지표</b>: 미국 주요 경제지표 발표 일정 (고용·물가·FOMC·GDP)</li><li><b>전체</b>: 수업과 지표를 한 번에</li></ul></section>' +
-    '<section><h4>색깔 구분</h4><ul class="swatches"><li><span class="sw" style="background:var(--sch)"></span>네이비 = 실전반</li><li><span class="sw" style="background:var(--live)"></span>골드 = 마스터반</li><li><span class="sw" style="background:var(--ind)"></span>초록 = 거시 지표</li></ul></section>' +
+    '<section><h4>탭 보기</h4><ul><li><b>경제학교</b>: 프리미엄 실전반·마스터반 수업 일정</li><li><b>경제지표</b>: 미국 주요 경제지표 발표 일정 (고용·물가·FOMC·GDP)</li><li><b>전체</b>: 수업과 지표를 한 번에</li></ul></section>' +
+    '<section><h4>색깔 구분</h4><ul class="swatches"><li><span class="sw" style="background:var(--sch)"></span>네이비 = 프리미엄 실전반</li><li><span class="sw" style="background:var(--live)"></span>골드 = 마스터반</li><li><span class="sw" style="background:var(--ind)"></span>초록 = 거시 지표</li></ul></section>' +
     '<section><h4>일정 확인</h4><ul><li>날짜를 누르면 시간·대상·진행 방식 등 상세 정보가 열려요.</li><li>신청 링크가 있는 수업은 상세 화면 아래 신청 버튼을 눌러 바로 신청할 수 있어요.</li><li>오른쪽(모바일은 아래) <b>이번 달 일정</b> 목록에서도 눌러서 볼 수 있어요.</li></ul></section>' +
     '<section><h4>날짜 이동</h4><ul><li>화살표 또는 달력을 좌우로 밀어 달을 넘겨요.</li><li><b>오늘</b> 버튼을 누르면 이번 달로 돌아와요.</li><li>오늘 날짜는 동그라미로, 지난 일정은 흐리게 표시돼요.</li></ul></section>' +
     '<section><h4>경제지표 보는 법</h4><ul><li>발표 시각은 모두 <b>한국시간</b>이에요. 미국 서머타임도 자동 반영돼요.</li><li>발표 다음 날 아침, 날짜를 누르면 <b>발표 결과 요약</b>이 함께 보여요.</li><li>목록에 <b>결과 요약</b>이라고 뜬 지표는 요약이 올라온 지표예요.</li></ul></section>' +
