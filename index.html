@@ -232,7 +232,20 @@ var EVENTS = [
   { date: "2027-01-18", time: "19:00", endTime: "22:00", title: "프리미엄 실전반 온라인 라이브 수업 (줌)", titleEn: "프리미엄 실전반", short: "프리미엄 LIVE", category: "school", target: "프리미엄 실전반", mode: "온라인 실시간 강의 (Zoom)", description: "프리미엄 실전반 온라인 실시간 강의." },
   { date: "2027-01-22", time: "19:00", endTime: "22:00", title: "월간 곽수종 온/오프라인 수업", titleEn: "마스터반 · 프리미엄 실전반", short: "월간 곽수종", category: "school", target: "마스터반 / 프리미엄 실전반", mode: "현장 강의 + 온라인 실시간 강의 동시 진행", description: "현장 강의와 온라인 실시간 강의를 동시에 진행합니다." }
 ];
-var HOLIDAYS = { "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절" };
+var HOLIDAYS = {
+  "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절",
+  // 2027년 공휴일 (우주항공청 2027년 월력요항 기준)
+  "2027-01-01": "신정",
+  "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "대체공휴일",
+  "2027-03-01": "삼일절",
+  "2027-05-01": "노동절", "2027-05-03": "대체공휴일", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날",
+  "2027-06-06": "현충일",
+  "2027-07-17": "제헌절", "2027-07-19": "대체공휴일",
+  "2027-08-15": "광복절", "2027-08-16": "대체공휴일",
+  "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴",
+  "2027-10-03": "개천절", "2027-10-04": "대체공휴일", "2027-10-09": "한글날", "2027-10-11": "대체공휴일",
+  "2027-12-25": "성탄절", "2027-12-27": "대체공휴일"
+};
 // ═══════════════════════════════════════════════════════════════════════
 
 (function () {
@@ -309,7 +322,7 @@ var HOLIDAYS = { "2026-10-03": "개천절", "2026-10-05": "대체공휴일", "20
         var tn = top ? tone(top) : null;
         html += '<button class="day' + (evs.length ? " has" : "") + (S.sheet === k ? " sel" : "") + '" data-k="' + k + '" aria-label="' + (m + 1) + "월 " + dn + "일" + (isT ? " 오늘" : "") + ", 일정 " + evs.length + '건">' +
           '<span class="num" style="background:' + (isT ? "var(--today-bg)" : "transparent") + ";color:" + (isT ? "var(--today-ink)" : dayColor(k, dow)) + ";font-weight:" + (isT ? 700 : 600) + '">' + dn + "</span>" +
-          (top ? '<span class="lbl" style="background:' + tn.solid + ";color:" + tn.on + '">' + esc(top.short) + "</span>" : "") +
+          (top ? '<span class="lbl" style="background:' + tn.solid + ";color:" + tn.on + '">' + esc(top.short) + "</span>" : (HOLIDAYS[k] ? '<span style="font-size:11px;line-height:14px;font-weight:600;color:var(--sun);word-break:keep-all;text-align:center">' + esc(HOLIDAYS[k]) + "</span>" : "")) +
           (evs.length > 1 ? '<span class="more">+' + (evs.length - 1) + "</span>" : "") + "</button>";
       }
       if (dow === 6) html += "</div>";
